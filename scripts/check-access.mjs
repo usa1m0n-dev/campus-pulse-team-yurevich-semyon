@@ -28,6 +28,14 @@ try {
   });
   await check('02 A creates published (registration/session restore: manual)',async()=>ok((await read(a,published.id)).length===1,'A не читает своё событие'));
   await check('03 B joins and real counter = 1',async()=>{ok((await read(b,published.id)).length===1,'B не видит published');data(await b.from('event_members').insert({event_id:published.id,user_id:ub.id}));ok(await count()===1,'Неверный счётчик');});
+  await check('13 participant list is restricted to event owner',async()=>{
+    const args={target_event_id:published.id,page_size:51,page_offset:0};
+    const rows=data(await a.rpc('event_participants',args));
+    ok(rows.length===1 && rows[0].email===ub.email,'Автор не получил участника');
+    ok(Object.keys(rows[0]).sort().join(',')==='email,joined_at','RPC раскрыл лишние поля');
+    ok((await b.rpc('event_participants',args)).error,'Участник B прочитал чужой список');
+    ok((await guest.rpc('event_participants',args)).error,'Гость прочитал список');
+  });
   await check('04 repeat join remains one row',async()=>{const r=await b.from('event_members').insert({event_id:published.id,user_id:ub.id});ok(r.error?.code==='23505','Ожидался составной PK');ok(await count()===1,'Появился дубликат');});
   await check('05 leave decreases counter',async()=>{data(await b.from('event_members').delete().eq('event_id',published.id).eq('user_id',ub.id));ok(await count()===0,'Счётчик не уменьшился');});
   await check('06 foreign event/member cannot be changed',async()=>{

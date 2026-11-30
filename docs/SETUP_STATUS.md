@@ -7,6 +7,7 @@
 - [Деплой](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/actions/runs/46367058579): build/deploy success.
 - 6 Issues, содержательные PR #7–10 и реальный merge conflict опубликованы.
 - Supabase schema/RLS/002 настроены. 4 события и 1 запись сохранены, пять проверок true.
+- Дополнение 003 применено с подтверждением владельца: список email и времени записи доступен автору события через отдельный RPC. Гостевой EXECUTE закрыт; прямые политики записей остаются прежними. В подробностях своего события нажмите «Показать участников»; доступны обновление и следующие страницы.
 - Два подтверждённых аккаунта созданы владельцем; пароли агенту не передавались.
 - Email/Password и Confirm email включены.
 - Site URL: https://usa1m0n-dev.github.io/campus-pulse-team-yurevich-semyon/
