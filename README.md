@@ -2,18 +2,19 @@
 
 Русскоязычная афиша кампуса по практической №13, уровень 70/100. Vanilla HTML/CSS/JavaScript ES Modules, Vite, Supabase JS + PostgreSQL/Auth, GitHub Pages. Собственного сервера и frontend-фреймворка нет.
 
-**Готово локально:** исходники приложения, SQL/RLS, миграция, автоматические проверки, workflow CI/Pages, документы сдачи. **Supabase подключён:** база, миграция и Auth настроены, два аккаунта созданы владельцем, гостевой каталог проверен в Safari. Остались проверки под сессиями A/B; публикация Pages настраивается. Текущее состояние — в [SETUP_STATUS.md](docs/SETUP_STATUS.md), результаты — в [TEST_REPORT.md](TEST_REPORT.md).
+**Готово локально:** исходники приложения, SQL/RLS, миграция, автоматические проверки, workflow CI/Pages, документы сдачи. **Supabase подключён:** база, миграция и Auth настроены, два аккаунта созданы владельцем, гостевой каталог проверен в Safari. Сайт опубликован на GitHub Pages; полные ручные проверки под сессиями A/B ещё не выполнены. Текущее состояние — в [SETUP_STATUS.md](docs/SETUP_STATUS.md), результаты — в [TEST_REPORT.md](TEST_REPORT.md).
 
 Автор: **Юревич Семён (@usa1m0n-dev)**, с помощью Codex. Числовой номер не предоставлен: по указанию владельца использовано имя. Независимое review не заявляется.
 
-[Репозиторий](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon), [Issues](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/issues), [PR](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/pulls?q=is%3Apr). Целевой адрес Pages: [Campus Pulse](https://usa1m0n-dev.github.io/campus-pulse-team-yurevich-semyon/) — публикация настраивается. Подробности — [GITHUB_WORKFLOW.md](docs/GITHUB_WORKFLOW.md).
+[Репозиторий](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon), [Issues](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/issues), [PR](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/pulls?q=is%3Apr). Работающий сайт: [Campus Pulse](https://usa1m0n-dev.github.io/campus-pulse-team-yurevich-semyon/). [Успешный деплой](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/actions/runs/46367058579). Подробности — [GITHUB_WORKFLOW.md](docs/GITHUB_WORKFLOW.md).
 
 ## Быстрый запуск
 
 Установите Node.js 22+ (LTS) и Git. В терминале откройте именно папку `campus-pulse`:
 
 ```sh
-cd /Users/usa1m0n/Documents/ChatGPT/unita/campus-pulse
+git clone https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon.git
+cd campus-pulse-team-yurevich-semyon
 npm ci
 cp .env.example .env.local
 npm run dev
@@ -138,4 +139,8 @@ Commit — снимок изменений с автором и сообщени
 
 ## Ограничения
 
-Supabase подключён локально. Полные проверки под сессиями A/B и независимое review ещё не выполнены. Issues и PR созданы, первые три PR объединены после успешного CI. Публикация настраивается. Email доставляется инфраструктурой вашего Supabase; возможны лимиты отправки. Счётчик обновляется при открытии/действии, а каталог — при переходе/CRUD/повторе, без Realtime. При одновременном редактировании используется последнее сохранение. Каталог рассчитан на учебный объём данных (без пагинации). Шрифт загружается с Google Fonts; при отсутствии сети используется системный шрифт. Прошедшая опубликованная запись для ручного сценария 08 проверяется после реального наступления даты либо через контролируемую подготовку тестовых данных; административная подготовка не является доказательством RLS.
+Supabase подключён локально. Полные проверки под сессиями A/B и независимое review ещё не выполнены. Issues и PR созданы, первые три PR объединены после успешного CI. Публикация выполнена, каталог и RPC проверены на Pages. Email доставляется инфраструктурой вашего Supabase; возможны лимиты отправки. Счётчик обновляется при открытии/действии, а каталог — при переходе/CRUD/повторе, без Realtime. При одновременном редактировании используется последнее сохранение. Каталог рассчитан на учебный объём данных (без пагинации). Шрифт загружается с Google Fonts; при отсутствии сети используется системный шрифт. Прошедшая опубликованная запись для ручного сценария 08 проверяется после реального наступления даты либо через контролируемую подготовку тестовых данных; административная подготовка не является доказательством RLS.
+
+## Фактическая публикация
+
+30 ноября 2026: PR [#7](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/pull/7), [#8](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/pull/8), [#9](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/pull/9) и [#10](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/pull/10) объединены после успешного CI. [Deploy GitHub Pages](https://github.com/usa1m0n-dev/campus-pulse-team-yurevich-semyon/actions/runs/46367058579) завершил build и deploy успешно. В Safari открыта публичная ссылка, проверены CSS/JS, 4 события, счётчик первого события = 1 и refresh. Supabase Site URL и точный redirect настроены на Pages; локальные redirects сохранены. Независимое review, второй физический аппарат, email-письмо и полные действия A/B ещё не проверены.
