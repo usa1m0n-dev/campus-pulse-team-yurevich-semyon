@@ -1,5 +1,7 @@
 # Campus Pulse
 
-Repository initialization. Features are delivered through four pull requests.
+Repository initialization. Implementation is being imported through four reviewable pull requests.
 
-Yurevich Semyon (@usa1m0n-dev), with Codex assistance. No second participant or independent review is claimed.
+Author: Yurevich Semyon (@usa1m0n-dev), with Codex assistance. No second participant or independent review is claimed.
+
+Run: npm ci, npm test, npm run build.

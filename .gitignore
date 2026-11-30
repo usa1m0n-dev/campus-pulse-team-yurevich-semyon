@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.DS_Store
+*.local
+
+# Local screenshots contain personal browser chrome.
+/docs/supabase-*.png
