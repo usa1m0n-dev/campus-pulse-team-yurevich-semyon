@@ -1,1 +1,14 @@
-<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Campus Pulse</title><main><h1>Campus Pulse</h1><p>Project initialization. Application features are delivered through pull requests.</p></main></html>
+<!doctype html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#153e35"><meta name="description" content="Campus Pulse — события твоего кампуса. Находи интересное, собирай единомышленников."><title>Campus Pulse — жизнь в кампусе</title></head>
+<body>
+<header class="header"><a class="brand" href="./" aria-label="Campus Pulse, главная"><span class="brand-icon">✳</span> campus<span>pulse</span></a><nav aria-label="Основная навигация"><button id="catalog-tab" class="nav active">Афиша</button><button id="mine-tab" class="nav" hidden>Мои события</button></nav><div id="session" class="session" aria-live="polite">Проверяем сессию…</div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">ТВОЙ КАМПУС. ТВОИ ЛЮДИ.</p><h1>Будь там, где<br>происходит <em>интересное.</em></h1><p class="hero-copy">Лекции, спорт и новые знакомства.<br>Найди своё событие — или собери всех сам.</p><button id="create-event" class="primary" hidden>＋ Создать событие</button></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="art-ticket"><span>ВСТРЕЧАЕМСЯ<br>В КАМПУСЕ</span><strong>✳</strong><small>место для твоих идей</small></div><div class="art-label">Больше, чем расписание</div></div></section>
+<section class="events-section" aria-labelledby="section-title"><div class="section-heading"><div><p class="eyebrow">НЕ ПРОПУСТИ МОМЕНТ</p><h2 id="section-title">Афиша событий</h2></div><span id="result-count" class="muted"></span></div>
+<form id="filters" class="filters" role="search"><label class="search-label"><span class="sr-only">Поиск по названию</span><input id="search" type="search" placeholder="Найти событие по названию…" maxlength="80"></label><label><span class="sr-only">Категория</span><select id="category-filter"><option value="">Все категории</option></select></label><label><span class="sr-only">Сортировка</span><select id="sort"><option value="asc">Сначала ближайшие</option><option value="desc">Сначала поздние</option></select></label><label class="checkbox"><input id="future" type="checkbox" checked>Только будущие</label></form>
+<div id="catalog-status" role="status" aria-live="polite"></div><div id="events" class="grid"></div></section>
+</main><footer><a class="brand" href="./">campus<span>pulse</span></a><p>Находи своё сообщество. Создавай свои события.</p><span>Сделано для жизни в кампусе</span></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="modal"><div class="dialog-top"><span class="eyebrow">CAMPUS PULSE</span><button id="close-modal" class="icon-button" aria-label="Закрыть диалог">✕</button></div><div id="modal-body"></div></dialog>
+<script type="module" src="/src/main.js"></script></body></html>
