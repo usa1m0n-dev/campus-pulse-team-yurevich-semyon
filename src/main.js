@@ -5,6 +5,7 @@ import * as api from './api.js';
 import { CATEGORIES, COVERS, STATUSES } from './config.js';
 import { localInput, validateEvent, filterEvents } from './validation.js';
 import { el, button, card, dateText, errorText } from './ui.js';
+import { participantsSection } from './participants.js';
 
 const $ = selector => document.querySelector(selector);
 const modal = $('#modal');
@@ -127,6 +128,10 @@ async function detailDialog(id) {
       if (!joined && !eligible) body.append(el('p', 'Запись закрыта: событие уже началось или не опубликовано.', 'muted'));
       if (event.creator_id === session.user.id) {
         body.append(el('hr'), button('Редактировать событие', () => editDialog(event)), button('Удалить', () => confirmDelete(event), 'danger'));
+        body.append(participantsSection(
+          offset => api.listParticipants(id, offset),
+          () => version === dialogVersion && account === accountVersion,
+        ));
       }
     }
     body.append(feedback);

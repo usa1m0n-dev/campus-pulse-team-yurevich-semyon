@@ -25,6 +25,13 @@ export async function membership(id, userId) {
 export async function countMembers(id) {
   return unwrap(await requireDb().rpc('event_member_count', { target_event_id: id }));
 }
+export async function listParticipants(id, offset = 0) {
+  // One extra row determines whether another page exists without exposing IDs.
+  const rows = unwrap(await requireDb().rpc('event_participants', {
+    target_event_id: id, page_size: 51, page_offset: offset,
+  }));
+  return { rows: rows.slice(0, 50), hasMore: rows.length > 50 };
+}
 export async function joinEvent(id, userId) {
   const { error } = await requireDb().from('event_members').insert({ event_id: id, user_id: userId });
   // The composite PK makes repeat requests idempotent without granting UPDATE.
