@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validateEvent, localInput, filterEvents } from '../src/validation.js';
+const now = new Date('2030-05-01T10:00:00Z').getTime();
+const base = { title: 'Встреча студентов', description: 'Обсудим новые идеи для жизни в кампусе.', category: 'Учёба', starts_at: '2030-05-02T12:00', location: '  Аудитория 1  ', cover_style: 'mint', status: 'published' };
+test('validation trims and stores an ISO timestamp', () => { const value = validateEvent(base,null,now); assert.equal(value.location,'Аудитория 1'); assert.ok(value.starts_at.endsWith('Z')); assert.equal(localInput(value.starts_at),base.starts_at); });
+test('rejects blank / short title and description', () => { for (const changes of [{title:'    '},{title:'1234'},{description:'коротко'},{location:'  '}]) assert.throws(() => validateEvent({...base,...changes},null,now)); });
+test('rejects unknown category, cover and status', () => { for (const changes of [{category:'Другое'},{cover_style:'evil-class'},{status:'secret'}]) assert.throws(() => validateEvent({...base,...changes},null,now)); });
+test('published past rejected; past draft allowed', () => { assert.throws(() => validateEvent({...base,starts_at:'2029-01-01T12:00'},null,now)); assert.equal(validateEvent({...base,starts_at:'2029-01-01T12:00',status:'draft'},null,now).status,'draft'); });
+test('past published description editable, expired draft cannot be published', () => { const old={...base,starts_at:new Date('2029-01-01T12:00').toISOString()}; assert.equal(validateEvent({...old,starts_at:localInput(old.starts_at)},old,now).starts_at,old.starts_at); assert.throws(() => validateEvent({...old,starts_at:localInput(old.starts_at)},{...old,status:'draft'},now)); });
+test('future switch independent from date ordering and category', () => { const rows=[{id:'a',title:'  Встреча ',category:'Учёба',starts_at:'2030-05-02T12:00Z'},{id:'b',title:'ВСТРЕЧА',category:'Спорт',starts_at:'2029-05-02T12:00Z'}]; assert.equal(filterEvents(rows,{search:'встреча',future:true,sort:'desc'},now).length,1); assert.equal(filterEvents(rows,{search:'встреча',sort:'asc'},now)[0].id,'b'); assert.equal(filterEvents(rows,{category:'Спорт',future:true},now).length,0); });
+test('date-only local conversion roundtrip across seasons', () => { for (const iso of ['2030-01-02T10:35:00Z','2030-07-02T10:35:00Z']) assert.equal(new Date(localInput(iso)).toISOString(),new Date(iso).toISOString()); });
